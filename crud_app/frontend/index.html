@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple CRUD Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Simple CRUD Application</h1>
+            <p>Manage your items with ease using Supabase</p>
+        </header>
+
+        <main>
+            <!-- Form Section -->
+            <section class="form-section">
+                <h2>Add New Item</h2>
+                <form id="itemForm">
+                    <div class="form-group">
+                        <label for="title">Title:</label>
+                        <input 
+                            type="text" 
+                            id="title" 
+                            name="title" 
+                            placeholder="Enter item title"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description:</label>
+                        <textarea 
+                            id="description" 
+                            name="description" 
+                            placeholder="Enter item description"
+                            rows="4"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Add Item</button>
+                </form>
+            </section>
+
+            <!-- Items List Section -->
+            <section class="items-section">
+                <h2>Items List</h2>
+                <div id="loadingSpinner" class="spinner hidden">Loading...</div>
+                <div id="itemsList" class="items-list">
+                    <p class="no-items">No items yet. Add one to get started!</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Edit Modal -->
+        <div id="editModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Edit Item</h2>
+                <form id="editForm">
+                    <div class="form-group">
+                        <label for="editTitle">Title:</label>
+                        <input 
+                            type="text" 
+                            id="editTitle" 
+                            name="title" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="editDescription">Description:</label>
+                        <textarea 
+                            id="editDescription" 
+                            name="description" 
+                            rows="4"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Notification -->
+        <div id="notification" class="notification hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
